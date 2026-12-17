@@ -1,95 +1,393 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="zh-CN">
 
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>练呗 用户协议</title>
-    <meta name="keywords" content="练呗" />
-    <meta name="description" content="练呗" />
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=0, user-scalable=0" />
-    <meta content="yes" name="apple-mobile-web-app-capable" />
-    <meta content="telephone=no,email=no" name="format-detection" />
-    <meta name="apple-mobile-web-app-title" content="练呗" />
-    <meta name="apple-itunes-app" content="app-id=, affiliate-data=ct=itcweblogin&pt=2003">
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>练呗 用户协议 | Lianbei Terms of Service</title>
+  <meta name="description" content="练呗（Lianbei）用户服务协议 / Terms of Service — 北京负熵科技有限公司">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #0f766e;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #78350f;
+    }
 
-    
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #181c23;
+        --border: #2a313d;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --accent: #2dd4bf;
+        --warn-bg: #271f0e;
+        --warn-border: #d97706;
+        --warn-text: #fde68a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .lang-nav {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .lang-btn.active,
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .lang-btn.active,
+      .lang-btn[aria-pressed="true"] {
+        color: #082f2c;
+      }
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.3;
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      font-size: 20px;
+      line-height: 1.4;
+      margin: 30px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 16px 0 20px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .lang-section[hidden] {
+      display: none;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 2px dashed var(--border);
+      margin: 48px 0;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
 </head>
 
 <body>
-<div style="text-align: center;">
-    <h3> 用户协议</h3>
-</div>
-<div style="margin-bottom: 42px;">
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">练呗 · Lianbei</div>
+      <nav class="lang-nav" aria-label="Language switcher">
+        <a href="#zh" class="lang-btn" data-lang-switch="zh" role="button">中文</a>
+        <a href="#en" class="lang-btn" data-lang-switch="en" role="button">English</a>
+        <a href="#zh" class="lang-btn" data-lang-switch="all" role="button">双语 / All</a>
+      </nav>
+    </header>
 
-    我们的用户协议已于2025年03月26日。 <br>
+    <main>
+      <!-- ==================== SIMPLIFIED CHINESE ==================== -->
+      <article id="zh" class="lang-section" lang="zh-CN">
+        <h1>练呗用户服务协议</h1>
+        <p class="meta">
+          <strong>更新日期：</strong>2026 年 12 月 17 日 &nbsp;|&nbsp;
+          <strong>生效日期：</strong>2026 年 12 月 17 日<br>
+          <strong>服务提供方：</strong>北京负熵科技有限公司（Beijing Negative Entropy Technology Co., Ltd.）
+        </p>
 
-    请花一些时间熟悉我们的用户协议，如果您有任何问题，请联系我们 <br>
+        <div class="callout-warn">
+          <strong>重要健康与安全提示：</strong>练呗是一款个人健身、训练规划与日常健康状态记录工具，<strong>并非医疗器械</strong>，所展示的心率、睡眠、血氧、血压、HRV、体能评估及营养汇总均基于规则统计计算，仅供一般健身与健康参考，不能替代专业医生的诊断、治疗或医疗建议。开始高强度训练前请结合自身身体状况量力而行。
+        </div>
 
-    【练呗】用户协议 <br>
+        <h2>一、协议范围与接受</h2>
+        <p>欢迎使用由北京负熵科技有限公司（以下简称“我们”）开发并运营的“练呗”（Lianbei）移动应用及相关网站服务（以下简称“本服务”）。请您在使用本服务前仔细阅读本《用户服务协议》（以下简称“本协议”）及<a href="https://lianbei.jianshenji.com/privacy.html">《练呗隐私权政策》</a>。您注册、登录或使用本服务，即表示您已阅读并同意受本协议约束。</p>
+        <p>本服务面向成年人提供。如您未满 16 周岁（或您所在国家/地区法律规定的数字同意最低年龄），请勿注册或使用本服务。</p>
 
-    一、概述 <br>
+        <h2>二、核心服务内容（v1.0.0）</h2>
+        <p>练呗当前版本为用户提供以下个人运动与营养管理功能：</p>
+        <ul>
+          <li><strong>训练计划与运动记录：</strong>支持创建与管理个人训练计划、记录力量与有氧训练详情、管理运动装备及查阅训练动作参考资料。</li>
+          <li><strong>运动表现与健康状态汇总：</strong>基于您手动录入或主动授权同步的 Apple Health（HealthKit）、Garmin Connect、Strava 数据，通过确定性规则与统计方法呈现睡眠、压力、身体电量、训练准备度、心率、配速与功率等趋势图表。</li>
+          <li><strong>饮食与营养记录：</strong>支持手动记录每日饮水、餐次、食物与个人食谱热量及宏量营养素摄入进度。</li>
+        </ul>
+        <p><strong>当前免费说明：</strong>练呗 v1.0.0 当前全部功能均免费提供，不包含应用内购买、自动续费订阅或隐藏收费项目。</p>
 
-    欢迎使用“练呗” (以下简称“本软件”)！本软件由 [北京负熵科技有限公司] 开发，旨在通过人工智能技术帮助用户分析运动数据，提高运动水平。 <br>
+        <h2>三、账号注册、安全与注销</h2>
+        <ul>
+          <li>您可通过通过 Apple 登录（Sign in with Apple）、Passkey（通行密钥）、用户名与密码或第三方授权方式创建与登录账号。您应妥善保管登录凭据，并对账号下的操作负责。</li>
+          <li>您可随时在 App 内通过 <strong>我的 → 设置 → 危险操作 → 永久删除账号与个人数据</strong> 自助发起不可逆的账号永久注销。注销完成后，您的个人数据将依据<a href="https://lianbei.jianshenji.com/privacy.html">《隐私权政策》</a>予以永久删除。</li>
+        </ul>
 
-    二、服务范围 <br>
+        <h2>四、用户行为规范</h2>
+        <p>您在使用本服务时，应遵守您所在国家/地区适用的法律法规，不得实施以下行为：</p>
+        <ul>
+          <li>以任何非法目的使用本服务，或干扰、破坏本服务服务器与网络安全；</li>
+          <li>未经授权对本应用软件进行逆向工程、反编译、批量抓取或绕过认证保护机制；</li>
+          <li>冒充他人身份注册账号或上传侵害第三方合法权益的数据。</li>
+        </ul>
 
-    本软件提供以下服务： <br>
+        <h2>五、第三方服务集成</h2>
+        <p>本服务支持在您主动授权的前提下连接 Apple HealthKit、Garmin Connect 及 Strava 等第三方平台。上述第三方服务由各自独立的实体运营并受其各自条款与隐私政策约束。您可随时在系统设置或 App 内“账号与服务”中断开连接；因第三方平台故障或政策变更导致的数据同步中断，我们将在合理范围内协助排查但不承担第三方服务的违约责任。</p>
 
-    运动分析： 用户可上传运动数据，本软件将利用人工智能算法分析运动，提供运动表现评估、预测等功能。 <br>
-    学习资料： 本软件提供一些运动基础知识、锻炼技巧等学习资料，帮助用户更好地进行训练。 <br>
-    社区交流： 用户可加入本软件的社区，与其他运动爱好者交流经验，分享训练计划。 <br>
+        <h2>六、知识产权与您的数据所有权</h2>
+        <ul>
+          <li><strong>软件知识产权：</strong>本服务的应用程序代码、界面设计、图标、商标、文档及专有统计展示逻辑均归北京负熵科技有限公司依法所有。</li>
+          <li><strong>您的数据所有权：</strong>您上传、录入或授权同步至本服务的全部运动、健康与营养数据<strong>均归您本人所有</strong>。您仅授予我们为向您提供存储、多端同步、图表计算与展示服务所必需的、非独占的有限许可；<strong>我们不会将您的健康或运动数据用于训练任何人工智能模型，也不会向第三方出售。</strong>您删除数据或注销账号后，上述许可即告终止。</li>
+        </ul>
 
-    三、用户责任 <br>
+        <h2>七、隐私保护</h2>
+        <p>我们严格按照<a href="https://lianbei.jianshenji.com/privacy.html">《练呗隐私权政策》</a>收集、使用与保护您的个人信息，并严格遵守 Apple HealthKit 数据使用限制。</p>
 
-    用户应遵守所有适用的法律法规，并尊重他人知识产权。 <br>
-    用户不得使用本软件进行任何非法活动，如作弊、盗窃、侵犯他人隐私等。 <br>
-    用户应妥善保管自己的账号密码，并对账号安全负责。 <br>
+        <h2>八、无障碍支持说明</h2>
+        <p>我们致力于提升所有用户的可访问性体验，支持 iOS 系统 VoiceOver 辅助标识、明暗高对比度模式与系统缩放交互。如您在使用过程中遇到无障碍访问障碍，请发送邮件至 <a href="mailto:support@jianshenji.com">support@jianshenji.com</a>，我们将优先跟进优化。</p>
 
-    四、免责声明 <br>
+        <h2>九、免责声明与责任限制</h2>
+        <ul>
+          <li><strong>非医疗声明：</strong>本服务提供的任何训练建议、负荷评估、生理指标展示及营养热量估算均不构成医疗诊断、处方或医疗器械输出。</li>
+          <li><strong>服务可用性：</strong>本服务按“现状”与“可用”基础提供。在适用法律允许的最大范围内，我们不对因不可抗力、网络波动、第三方设备传感器误差或用户不当运动造成的间接损失承担责任，但法律禁止免除的责任（包括强制性消费者保护义务）除外。</li>
+        </ul>
 
-    本软件仅提供运动分析服务，不保证分析结果的准确性、完整性或实用性。 <br>
-    本软件不承担用户使用本软件产生的任何损失，包括但不限于经济损失、名誉损失等。 <br>
-    本软件保留随时修改或终止服务内容的权利。 <br>
+        <h2>十、协议变更、适用法律与联系我们</h2>
+        <ul>
+          <li><strong>协议变更：</strong>我们可能适时更新本协议并在本页标注最新日期；如涉及对您权利产生重大影响的实质变更，我们将在 App 内通过明确通知提前告知。若您不同意变更内容，可停止使用本服务或按第三条自主注销账号。</li>
+          <li><strong>适用法律与消费者权利保留：</strong>本协议受中华人民共和国法律管辖（冲突规范除外）。若您作为消费者居住在欧盟、欧洲经济区、英国或其他司法辖区，本条款不影响您依据惯常居住地强制性消费者保护法律所享有的不可减损的法定权利。</li>
+          <li><strong>联系方式：</strong>北京负熵科技有限公司（D-U-N-S：699369821）；注册地址：北京市平谷区中关村科技园区平谷园平谷北街甲15号2层077号；支持邮箱：<a href="mailto:support@jianshenji.com">support@jianshenji.com</a>；官网：<a href="https://lianbei.jianshenji.com/">https://lianbei.jianshenji.com/</a>。</li>
+        </ul>
+      </article>
 
-    五、知识产权 <br>
+      <hr class="divider" id="bilingual-divider">
 
-    本软件的所有知识产权，包括但不限于软件代码、算法、界面设计、数据等，均归 [北京负熵科技有限公司] 所有。用户不得擅自复制、修改、分发或使用本软件的任何内容。 <br>
+      <!-- ==================== ENGLISH ==================== -->
+      <article id="en" class="lang-section" lang="en">
+        <h1>Lianbei Terms of Service</h1>
+        <p class="meta">
+          <strong>Last Updated:</strong> December 17, 2026 &nbsp;|&nbsp;
+          <strong>Effective Date:</strong> December 17, 2026<br>
+          <strong>Provider:</strong> Beijing Negative Entropy Technology Co., Ltd. (北京负熵科技有限公司)
+        </p>
 
-    本软件用户生成的数据 归用户所有 包括但不限于 用户上传的运动数据和 用户使用ai生成的内容。并默认（可取消）授权 [北京负熵科技有限公司] 读取和使用。使用包括但不限于统计和训练ai等<br>
-    六、隐私保护 <br>
+        <div class="callout-warn">
+          <strong>Important Health &amp; Safety Notice:</strong> Lianbei is a general fitness, training, and personal wellness tracking application. <strong>It is NOT a medical device</strong> and is not intended to diagnose, treat, cure, or prevent any disease or medical condition. All metrics (including heart rate, sleep, SpO2, blood pressure, HRV, training readiness, and nutrition summaries) are rule-based informational summaries only. Always consult a qualified healthcare professional before making medical or intense training decisions.
+        </div>
 
-    本软件会收集用户的账号信息、使用记录等数据，以提供更优质的服务。本软件承诺将严格保护用户的隐私，不会将用户的个人信息泄露给第三方。
-    <a href="https://lianbei.jianshenji.com/privacy.html" target="_blank">
-        《隐私权政策》
-    </a>
-    <a href="https://lianbei.jianshenji.com/vipcontract.html" target="_blank">
-        《付费会员协议》
-    </a>
-    <br>
-    七、联系方式 <br>
+        <h2>1. Acceptance &amp; Eligibility</h2>
+        <p>Welcome to Lianbei, developed and operated by Beijing Negative Entropy Technology Co., Ltd. ("we", "us", or "Lianbei"). By creating an account or using the Lianbei mobile application and related web services (the "Service"), you agree to these Terms of Service ("Terms") and acknowledge our <a href="https://lianbei.jianshenji.com/privacy.html">Privacy Policy</a>.</p>
+        <p>The Service is intended for adults. If you are under 16 years of age (or the applicable legal age of digital consent in your jurisdiction), you may not create an account or use the Service.</p>
 
-    如果您对本软件有任何疑问或意见，请通过以下方式联系我们： <br>
+        <h2>2. Scope of Service (v1.0.0)</h2>
+        <p>Lianbei v1.0.0 provides the following personal fitness and nutrition tracking tools:</p>
+        <ul>
+          <li><strong>Training Plans &amp; Workout Logging:</strong> Create and manage structured workout plans, log strength and endurance sessions, track gear, and consult reference exercise guides.</li>
+          <li><strong>Performance &amp; Wellness Telemetry:</strong> View rule-based charts and summaries of sleep, stress, body battery, training readiness, heart rate, pace, and power from your manual entries or authorized Apple Health (HealthKit), Garmin Connect, and Strava syncs.</li>
+          <li><strong>Daily Nutrition &amp; Hydration Logging:</strong> Manually record meals, foods, personal recipes, water intake, and calorie/macronutrient progress.</li>
+        </ul>
+        <p><strong>Free v1.0.0 Notice:</strong> Lianbei v1.0.0 is currently completely free to use, with no in-app purchases, auto-renewing subscriptions, or hidden charges.</p>
 
-    邮箱：support@jianshenji.com
+        <h2>3. Account Security &amp; Permanent Deletion</h2>
+        <ul>
+          <li>You may sign in using Sign in with Apple, Passkeys, username/password, or authorized third-party providers. You are responsible for safeguarding your credentials and activities under your account.</li>
+          <li>You may permanently delete your account and all associated personal data at any time directly inside the app via <strong>Profile → Settings → Danger Zone → Permanently Delete Account</strong>, as further detailed in our <a href="https://lianbei.jianshenji.com/privacy.html">Privacy Policy</a>.</li>
+        </ul>
 
-    八、协议修改 <br>
+        <h2>4. Acceptable Use</h2>
+        <p>You agree to comply with all applicable laws and not to:</p>
+        <ul>
+          <li>Use the Service for any unlawful purpose or interfere with the security or availability of our servers;</li>
+          <li>Reverse engineer, decompile, scrape, or circumvent security and authentication controls except where expressly permitted by mandatory law;</li>
+          <li>Impersonate another person or submit data that infringes third-party rights.</li>
+        </ul>
 
-    本软件保留随时修改本协议的权利。修改后的协议将在本软件中公布，用户使用本软件即视为接受修改后的协议。<br>
+        <h2>5. Third-Party Integrations</h2>
+        <p>With your explicit authorization, Lianbei can connect to third-party platforms including Apple HealthKit, Garmin Connect, and Strava. Those platforms are operated independently under their own terms and privacy policies. You may revoke permissions or unlink integrations at any time in iOS Settings or in-app <em>Account Services</em>. We are not responsible for outages or changes caused by third-party platforms.</p>
 
-    九、适用法律<br>
+        <h2>6. Intellectual Property &amp; Your Data Ownership</h2>
+        <ul>
+          <li><strong>Lianbei IP:</strong> All application code, UI designs, trademarks, documentation, and proprietary layouts remain the intellectual property of Beijing Negative Entropy Technology Co., Ltd.</li>
+          <li><strong>Your Data Ownership:</strong> You retain full ownership of all workout, health, and nutrition records you enter or authorize for synchronization. You grant us only a limited, non-exclusive license strictly necessary to store, sync, calculate, and display your records back to you while your account is active. <strong>We do not claim rights to use your health or fitness data to train AI models and we never sell your data.</strong> This limited license terminates immediately upon data deletion or permanent account deletion.</li>
+        </ul>
 
-    本协议的解释和执行受中国大陆法律管辖。<br>
+        <h2>7. Privacy</h2>
+        <p>Our collection and protection of personal data — including strict Apple HealthKit non-advertising and non-tracking commitments — are governed by the <a href="https://lianbei.jianshenji.com/privacy.html">Lianbei Privacy Policy</a>.</p>
 
-    十、其他<br>
+        <h2>8. Accessibility Information</h2>
+        <p>We strive to make Lianbei accessible to all users, including support for iOS VoiceOver labels, high-contrast Light/Dark appearance, and readable layout scaling. If you encounter any accessibility barrier or need assistance, please contact <a href="mailto:support@jianshenji.com">support@jianshenji.com</a>.</p>
 
-    本协议构成双方之间的全部协议，并取代双方之前所有关于本软件的协议和理解。<br>
+        <h2>9. Disclaimers &amp; Limitation of Liability</h2>
+        <ul>
+          <li><strong>Non-Medical Use Only:</strong> All training load indicators, physiological visualizations, and nutrition calculations are informational only and do not constitute medical advice or diagnosis.</li>
+          <li><strong>As-Is Basis:</strong> The Service is provided on an "as is" and "as available" basis. To the maximum extent permitted by applicable law, we are not liable for indirect or consequential damages arising from network disruptions, wearable sensor inaccuracies, or improper physical exertion. Nothing in these Terms excludes liability that cannot legally be excluded under mandatory law.</li>
+        </ul>
 
-   
-</div>
+        <h2>10. Changes, Governing Law &amp; Contact</h2>
+        <ul>
+          <li><strong>Updates:</strong> We may update these Terms from time to time and update the date above. For material changes affecting your rights, we will provide prominent in-app notice before they take effect. If you do not agree, you may stop using the Service and permanently delete your account.</li>
+          <li><strong>Governing Law &amp; Consumer Rights:</strong> These Terms are governed by the laws of the People's Republic of China (excluding conflict-of-law rules). If you are a consumer residing in the European Union, EEA, UK, or another jurisdiction, nothing in these Terms deprives you of mandatory statutory consumer protection rights granted under the laws of your country of residence.</li>
+          <li><strong>Contact:</strong> Beijing Negative Entropy Technology Co., Ltd. (D-U-N-S: 699369821) · Registered Address: Room 077, 2F, No. Jia 15 Pinggu North Street, Pinggu Park, Zhongguancun Science Park, Pinggu District, Beijing, China · Email: <a href="mailto:support@jianshenji.com">support@jianshenji.com</a> · Website: <a href="https://lianbei.jianshenji.com/">https://lianbei.jianshenji.com/</a></li>
+        </ul>
+      </article>
+    </main>
 
+    <footer>
+      <p>
+        &copy; 2026 北京负熵科技有限公司 (Beijing Negative Entropy Technology Co., Ltd.) &nbsp;|&nbsp;
+        <a href="https://lianbei.jianshenji.com/">官网 / Home</a> &nbsp;|&nbsp;
+        <a href="https://lianbei.jianshenji.com/privacy.html">隐私权政策 / Privacy Policy</a> &nbsp;|&nbsp;
+        <a href="mailto:support@jianshenji.com">support@jianshenji.com</a> &nbsp;|&nbsp;
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2023029905号-4</a>
+      </p>
+    </footer>
+  </div>
 
+  <script>
+    (function () {
+      var zhEl = document.getElementById("zh");
+      var enEl = document.getElementById("en");
+      var dividerEl = document.getElementById("bilingual-divider");
+      var buttons = document.querySelectorAll("[data-lang-switch]");
+
+      function applyLang(mode) {
+        if (mode === "en") {
+          zhEl.hidden = true;
+          enEl.hidden = false;
+          dividerEl.hidden = true;
+          document.documentElement.lang = "en";
+        } else if (mode === "zh") {
+          zhEl.hidden = false;
+          enEl.hidden = true;
+          dividerEl.hidden = true;
+          document.documentElement.lang = "zh-CN";
+        } else {
+          zhEl.hidden = false;
+          enEl.hidden = false;
+          dividerEl.hidden = false;
+          document.documentElement.lang = "zh-CN";
+        }
+        buttons.forEach(function (btn) {
+          var isActive = btn.getAttribute("data-lang-switch") === mode;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var queryLang = (params.get("lang") || "").toLowerCase();
+      var initialMode = "zh";
+      if (queryLang === "en" || queryLang === "zh" || queryLang === "all") {
+        initialMode = queryLang;
+      } else {
+        var navLang = (navigator.language || "").toLowerCase();
+        initialMode = navLang.indexOf("zh") === 0 ? "zh" : "en";
+      }
+      applyLang(initialMode);
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function (event) {
+          event.preventDefault();
+          applyLang(btn.getAttribute("data-lang-switch"));
+        });
+      });
+    })();
+  </script>
+</body>
 
 </html>
